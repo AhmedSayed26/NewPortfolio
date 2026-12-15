@@ -16,7 +16,8 @@ export const projects = [
     period: "Oct 2025 – Present",
     featured: true,
     image: "/projects/PERFORMAI.png",
-    liveUrl: "https://performai.icsstech.io/",
+    // liveUrl: "https://performai.icsstech.io/",
+    liveUrl: "https://stg.icsstech.io/",
     githubUrl: null,
     description:
       "Enterprise performance management platform with PIH & SEH modules, multi-tenant architecture, and AI integrations — built at ICSS.",
