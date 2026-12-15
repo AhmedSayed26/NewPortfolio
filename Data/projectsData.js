@@ -72,7 +72,7 @@ export const projects = [
     liveUrl: "https://a2-z-iota.vercel.app/",
     githubUrl: "",
     description:
-    "A2Z Media, Production & Strategic Communication provides integrated media and marketing solutions",
+      "A2Z Media, Production & Strategic Communication provides integrated media and marketing solutions",
     highlights: [
       "Next.js for server-side rendering",
       "Tailwind CSS for styling",
@@ -89,6 +89,38 @@ export const projects = [
       "HTML",
       "CSS",
       "gsap",
+    ],
+  },
+  {
+    id: "XIV-website",
+    title: "Fashion E-commerce Website",
+    company: "XIV",
+    category: "Fashion & E-commerce",
+    period: "",
+    featured: false,
+    image: "/projects/xiv.png",
+    liveUrl: "https://xiv-brand.vercel.app/",
+    githubUrl: "https://github.com/AhmedSayed26/XIV-Cloth-Store",
+    description:
+      "A modern fashion e-commerce website (under development) built with React, Firebase, and Cloudinary, featuring dynamic product management and a responsive shopping experience.",
+    highlights: [
+      "Firebase Authentication for user authentication",
+      "Cloud Firestore for product and user data management",
+      "Cloudinary for product image hosting and optimization",
+      "Dynamic product listings and collections",
+      "Responsive design for desktop and mobile devices",
+      "Reusable React components",
+    ],
+    technologies: [
+      "React",
+      "JavaScript",
+      "Firebase",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "Cloudinary",
+      "React Router",
+      "Formik",
+      "Yup",
     ],
   },
   {
