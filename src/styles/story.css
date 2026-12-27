@@ -1,0 +1,17 @@
+/* (03) Experience — the sideways story (components/sections/Experience) */
+
+/* the chapter's year: huge, outlined, drifting behind the content */
+.story-year {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 22%, transparent);
+  user-select: none;
+}
+
+/* progress marks light up as their chapter passes */
+.story-mark {
+  transition: background-color 0.4s ease, transform 0.4s ease;
+}
+.story-mark.is-on {
+  background-color: var(--fg);
+  transform: scale(1.3);
+}

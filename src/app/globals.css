@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@import "../styles/animations.css";
+@import "../styles/work.css";
+@import "../styles/story.css";
+@import "../styles/stack.css";
+@import "../styles/inspect.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- v2 design tokens ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e6e7e9;
+  --surface: #f2f3f4;
+  --fg: #111214;
+  --muted-fg: #55575c;
+  --line: rgb(17 18 20 / 0.12);
+  --brand: #c20500;        /* fills, highlights (signal red) */
+  --brand-ink: #ffffff;    /* text on --brand */
+  --brand-text: #c20500;   /* brand-coloured text, AA on --bg */
+  --grain-opacity: 0.035;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0f11;
+  --surface: #18191c;
+  --fg: #e6e7e9;
+  --muted-fg: #8f9197;
+  --line: rgb(230 231 233 / 0.1);
+  --brand: #ff4a3d;
+  --brand-ink: #0e0f11;
+  --brand-text: #ff4a3d;
+  --grain-opacity: 0.05;
+}
+
+:root,
+[data-theme] {
+  /* shadcn names, mapped onto the tokens (re-resolved under any nested data-theme) */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--fg);
+  --primary-foreground: var(--bg);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--fg);
+  --muted: var(--surface);
+  --muted-foreground: var(--muted-fg);
+  --accent: var(--surface);
+  --accent-foreground: var(--fg);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--muted-fg);
+  --radius: 0.625rem;
+}
+
+
+/* Section tones (data-tone on sections) are blended by components/layout/ScrollSpy
+   with lib/tone.js and written inline on <html>; keep its palettes in sync with the above. */
+
+::selection {
+  background-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+body {
+  font-family: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+/* one italic serif word per heading: "Selected <em class="accent-word">work</em>" */
+.accent-word {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brand-text);
+}
+
+/* numbered section label: (01) About */
+.section-label {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-fg);
+}
+
+/* film grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* theme switch: circular reveal driven from ThemeToggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* `clip` (not `hidden`) so body doesn't become a scroll container:
+   that would break position: sticky and fight Lenis / ScrollTrigger pins. */
+html,
+body {
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100vw;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* Marquee band with outlined text (components/sections/Contact) */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg);
+}
+
+.marquee-outline .accent-word {
+  color: var(--brand-text);
+  -webkit-text-stroke: 0;
+}
+
+/* Line masks: a little room so descenders and italic overhangs aren't clipped. */
+@layer components {
+  .split-line-mask {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+/* Custom cursor (components/animations/Cursor.jsx) */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--fg);
+  transition: scale 0.3s ease, background-color 0.3s ease;
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent);
+  transition:
+    width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    scale 0.2s ease;
+}
+
+.cursor-ring.is-pressed {
+  scale: 0.85;
+}
+
+.cursor-ring[data-mode="link"] {
+  width: 56px;
+  height: 56px;
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+}
+
+.cursor-dot[data-mode="link"] {
+  background: var(--brand);
+}
+
+.cursor-ring[data-mode="view"] {
+  width: 96px;
+  height: 96px;
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.cursor-dot[data-mode="view"],
+.cursor-dot[data-mode="hide"] {
+  scale: 0;
+}
+
+.cursor-ring[data-mode="hide"] {
+  scale: 0;
+}
+
+.cursor-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+
+.container {
+  width: min(90%, 1280px);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-text: var(--brand-text);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+
+  /* keyboard focus: clear on both themes, invisible for mouse clicks */
+  :focus-visible {
+    outline: 2px solid var(--brand-text);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}

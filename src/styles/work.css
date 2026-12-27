@@ -1,0 +1,190 @@
+/* (02) Work — components/sections/Projects
+   Browser windows. Default: a plain list (phones). STACK_QUERY: sticky,
+   cascading windows; ProjectsMotion scales/dims each one (--dim) as the next covers it. */
+
+.work-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.work-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.55);
+  transform-origin: 50% 0;
+}
+
+/* darkens a window as the next one slides over it */
+.work-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+
+.work-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface), var(--fg) 4%);
+}
+
+.work-window__tab {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 14rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.work-window__url {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted-fg);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.work-window__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.work-window__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+}
+
+.work-window__tabs {
+  display: flex;
+  gap: 1.1rem;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-window__details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-height: 0;
+  padding: 1.25rem;
+}
+
+.work-window__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.work-window__console {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--bg);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.work-outro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 5rem;
+  padding: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.work-outro:hover {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.work-outro:hover .section-label,
+.work-outro:hover .accent-word {
+  color: inherit;
+}
+
+@media (min-width: 640px) {
+  .work-window__tab {
+    display: flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .work-window__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 30%, 390px);
+    min-height: 0;
+  }
+
+  .work-window__body > a,
+  .work-window__screen {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .work-window__panel {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .work-window {
+    /* sticky top (5.5rem + up to 7 × 10px) + this must fit the viewport */
+    height: min(calc(100svh - 11.5rem), 780px);
+  }
+
+  /* fixed tabs and buttons; the details scroll in between, fading out at the edge */
+  .work-window__details {
+    overflow-y: auto;
+    overscroll-behavior: auto; /* at the end, the wheel carries on scrolling the page */
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+    padding-bottom: 2rem;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .work-stack {
+    gap: 14vh;
+  }
+
+  .work-stack__item {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 10px);
+  }
+}
