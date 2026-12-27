@@ -8,10 +8,22 @@ import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
 import ScrollSpy from "@/components/layout/ScrollSpy";
+import JsonLd from "@/components/ui/JsonLd";
+import { jsonLd } from "@/lib/jsonLd";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+};
 
 export default function Home() {
   return (
     <AppShell>
+      <JsonLd data={jsonLd} />
       <a
         href="#main"
         className="sr-only rounded-full bg-brand px-5 py-2.5 font-semibold text-brand-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10001"

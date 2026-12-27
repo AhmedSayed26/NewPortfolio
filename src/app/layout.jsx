@@ -1,6 +1,6 @@
 import { Mona_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
-import { siteUrl } from "@/lib/site";
+import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const monaSans = Mona_Sans({
@@ -21,17 +21,26 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const description =
-  "Ahmed Sayed — Frontend Developer in Cairo building scalable SaaS platforms, dashboards and AI-integrated interfaces with React and Next.js.";
-
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Ahmed Sayed — Frontend Developer",
-  description,
+  title: siteTitle,
+  description: siteDescription,
+  applicationName: siteName,
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  // images come from app/opengraph-image.jsx
   openGraph: {
-    title: "Ahmed Sayed — Frontend Developer",
-    description,
+    title: siteTitle,
+    description: siteDescription,
     type: "website",
+    url: "/",
+    siteName,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 
