@@ -1,0 +1,175 @@
+/* (04) Stack — components/sections/Skills.jsx
+   One full-screen colour panel per category. On desktop the panels stack:
+   each holds while the next slides up over it (GSAP pin), and the covered one
+   shrinks back and darkens (--dark). */
+
+/* panel colours (Swiss Poster palette) */
+.stack-panel {
+  --p-bg: #e6e7e9;
+  --p-ink: #111214;
+  --p-muted: #55575c;
+}
+.stack-panel[data-panel-tone="cobalt"] {
+  --p-bg: #2430d6;
+  --p-ink: #ffffff;
+  --p-muted: #c8ccf5;
+}
+.stack-panel[data-panel-tone="yellow"] {
+  --p-bg: #ffd400;
+  --p-ink: #111214;
+  --p-muted: #4d4300;
+}
+.stack-panel[data-panel-tone="signal"] {
+  --p-bg: #c20500;
+  --p-ink: #ffffff;
+  --p-muted: #ffd9d5;
+}
+/* on the light theme a steel panel would melt into the page, so go ink */
+[data-theme="light"] .stack-panel[data-panel-tone="steel"] {
+  --p-bg: #111214;
+  --p-ink: #e6e7e9;
+  --p-muted: #9ea1a8;
+}
+
+.stack-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .stack-panel {
+    height: 100svh;
+  }
+}
+
+.stack-panel__inner {
+  --dark: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 6.5rem clamp(1.25rem, 4vw, 4rem) clamp(2rem, 5vh, 3.5rem);
+  background: var(--p-bg);
+  color: var(--p-ink);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* darkens the panel as the next one covers it */
+.stack-panel__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--dark);
+  pointer-events: none;
+}
+
+.stack-panel__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.stack-panel__title {
+  margin: clamp(1.25rem, 3vh, 2rem) 0 clamp(1.5rem, 4vh, 2.75rem);
+  overflow: hidden; /* the letters rise in from under this edge */
+  padding-bottom: 0.06em;
+  font-size: clamp(3rem, 9vw, 9rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.stack-panel__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.75rem;
+}
+
+.stack-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.35rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--p-ink) 10%, transparent);
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  outline: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.stack-tool:hover,
+.stack-tool:focus-visible {
+  background: var(--p-ink);
+  color: var(--p-bg);
+}
+
+.stack-tool:focus-visible {
+  box-shadow: 0 0 0 3px var(--p-bg), 0 0 0 5px var(--p-ink);
+}
+
+.stack-tool__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff, #eceef1 60%, #d3d5da);
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.stack-tool__icon img {
+  width: 56%;
+  height: 56%;
+  user-select: none;
+}
+
+.stack-tool__initials {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #111214;
+}
+
+.stack-tool:hover .stack-tool__icon,
+.stack-tool:focus-visible .stack-tool__icon {
+  transform: rotate(360deg);
+}
+
+.stack-panel__note {
+  margin-top: auto;
+  padding-top: 2rem;
+  min-height: 1.6em;
+  max-width: 48rem;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--p-muted);
+}
+
+.stack-panel__note strong {
+  color: var(--p-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-tool,
+  .stack-tool__icon {
+    transition: none;
+  }
+  .stack-tool:hover .stack-tool__icon,
+  .stack-tool:focus-visible .stack-tool__icon {
+    transform: none;
+  }
+}
