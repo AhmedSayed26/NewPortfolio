@@ -38,7 +38,7 @@ function Screen({ project }) {
         src={project.image}
         alt={`${project.title} screenshot`}
         fill
-        sizes="(max-width: 768px) 92vw, 62vw"
+        sizes="(max-width: 768px) 92vw, (max-width: 1440px) 62vw, 864px"
         className="object-cover object-top transition-transform duration-1000 ease-out group-hover/screen:scale-[1.03]"
       />
     </div>

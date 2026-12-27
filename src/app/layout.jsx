@@ -7,14 +7,13 @@ const monaSans = Mona_Sans({
   variable: "--font-mona",
   subsets: ["latin"],
   axes: ["wdth"],
-  style: ["normal", "italic"],
 });
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: "italic", // only .accent-word uses it
 });
 
 const jetbrainsMono = JetBrains_Mono({

@@ -1,3 +1,5 @@
+import { techIconPath } from "@/lib/techIcon";
+
 export const experienceMeta = {
   eyebrow: "Experience",
   title: "Building production software.",
@@ -119,6 +121,5 @@ const techIconMap = {
 };
 
 export function getTechIcon(tech) {
-  const slug = techIconMap[tech];
-  return slug ? `/icons/tech/${slug}.svg` : null;
+  return techIconPath(techIconMap[tech]);
 }

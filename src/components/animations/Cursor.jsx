@@ -3,23 +3,16 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { FINE_POINTER, REDUCED_MOTION } from "@/lib/motion/media";
+import { REDUCED_MOTION } from "@/lib/motion/media";
 
 // Dot + trailing ring. Reacts to the nearest [data-cursor] ancestor:
 //   data-cursor="link"            ring grows
 //   data-cursor="view"            ring becomes a filled disc with a label
 //   data-cursor-label="Open"      label text for "view" (default "View")
 //   data-cursor="hide"            cursor hidden (e.g. over an iframe)
-// Plain <a> and <button> count as "link". Renders nothing on touch devices.
+// Plain <a> and <button> count as "link". AppShell only loads it on devices with a mouse.
 export default function Cursor() {
-  const finePointer = useMediaQuery(FINE_POINTER);
   const reducedMotion = useMediaQuery(REDUCED_MOTION);
-
-  if (!finePointer) return null;
-  return <CursorInner reducedMotion={reducedMotion} />;
-}
-
-function CursorInner({ reducedMotion }) {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
   const labelRef = useRef(null);

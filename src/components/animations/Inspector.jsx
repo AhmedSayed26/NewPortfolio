@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { FINE_POINTER, REDUCED_MOTION } from "@/lib/motion/media";
+import { REDUCED_MOTION } from "@/lib/motion/media";
 
 /**
  * "Inspect mode": hovering any element with data-inspect="h1.hero-name" draws a
@@ -11,13 +11,7 @@ import { FINE_POINTER, REDUCED_MOTION } from "@/lib/motion/media";
  * from one element to the next. Mouse only; decorative (aria-hidden).
  */
 export default function Inspector() {
-  const finePointer = useMediaQuery(FINE_POINTER);
   const reducedMotion = useMediaQuery(REDUCED_MOTION);
-  if (!finePointer) return null;
-  return <InspectorInner reducedMotion={reducedMotion} />;
-}
-
-function InspectorInner({ reducedMotion }) {
   const boxRef = useRef(null);
   const nameRef = useRef(null);
   const sizeRef = useRef(null);

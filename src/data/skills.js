@@ -1,3 +1,5 @@
+import { techIconPath } from "@/lib/techIcon";
+
 export const skillsMeta = {
   eyebrow: "Skills",
   title: "Engineering skills",
@@ -170,8 +172,7 @@ const techIconMap = {
 };
 
 export function getSkillIcon(tech) {
-  const slug = techIconMap[tech];
-  return slug ? `/icons/tech/${slug}.svg` : null;
+  return techIconPath(techIconMap[tech]);
 }
 
 // One line on what each tool does, shown when its pill opens in (04) Stack.

@@ -22,20 +22,36 @@ export function useNameWidth(ref) {
       };
       const chars = () => section.querySelectorAll("[data-hero-first] .split-char");
 
-      const onMove = (e) => {
+      // pointermove can fire many times per frame; the letters follow once per frame
+      let frame = 0;
+      let pointer = null;
+      const follow = () => {
+        frame = 0;
         const reach = window.innerWidth * 0.3;
         chars().forEach((char) => {
           const r = char.getBoundingClientRect();
-          const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+          const d = Math.hypot(pointer.x - (r.left + r.width / 2), pointer.y - (r.top + r.height / 2));
           const k = Math.max(0, 1 - d / reach);
           setter(char)(NAME_WIDTH.min + (NAME_WIDTH.max - NAME_WIDTH.min) * k * k);
         });
       };
-      const onLeave = () => chars().forEach((char) => setter(char)(NAME_WIDTH.min));
+      const onMove = (e) => {
+        pointer = { x: e.clientX, y: e.clientY };
+        frame ||= requestAnimationFrame(follow);
+      };
+      const stop = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      };
+      const onLeave = () => {
+        stop();
+        chars().forEach((char) => setter(char)(NAME_WIDTH.min));
+      };
 
       section.addEventListener("pointermove", onMove);
       section.addEventListener("pointerleave", onLeave);
       return () => {
+        stop();
         section.removeEventListener("pointermove", onMove);
         section.removeEventListener("pointerleave", onLeave);
       };

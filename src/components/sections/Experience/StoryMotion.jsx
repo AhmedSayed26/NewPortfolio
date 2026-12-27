@@ -33,17 +33,21 @@ function sidewaysMotion(root, panels) {
   const fill = root.querySelector("[data-story-fill]");
   const setActive = createChapterCounter(root);
 
-  const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+  // measured on refresh, so scrolling never has to read layout
+  let distance = 0;
+  let lefts = [];
   // after the section locks to the top, hold the intro still for a moment
   // so it can be read before the chapters start sliding
   const hold = () => Math.round(window.innerHeight * 0.45);
-  const setHeight = () => {
-    root.style.height = `${distance() + window.innerHeight + hold()}px`;
+  const measure = () => {
+    distance = Math.max(0, track.scrollWidth - window.innerWidth);
+    lefts = panels.map((panel) => panel.offsetLeft);
+    root.style.height = `${distance + window.innerHeight + hold()}px`;
   };
-  setHeight();
+  measure();
 
   const tween = gsap.to(track, {
-    x: () => -distance(),
+    x: () => -distance,
     ease: "none",
     scrollTrigger: {
       trigger: root,
@@ -52,16 +56,12 @@ function sidewaysMotion(root, panels) {
       end: "bottom bottom",
       scrub: true,
       invalidateOnRefresh: true,
-      onRefreshInit: setHeight,
+      onRefreshInit: measure,
       onUpdate(self) {
         gsap.set(fill, { scaleX: self.progress });
         // the chapter whose left edge has passed the middle of the screen
-        const x = self.progress * distance() + window.innerWidth * 0.5;
-        let i = 0;
-        panels.forEach((p, j) => {
-          if (p.offsetLeft <= x) i = j;
-        });
-        setActive(i);
+        const x = self.progress * distance + window.innerWidth * 0.5;
+        setActive(Math.max(0, lefts.findLastIndex((left) => left <= x)));
       },
     },
   });
