@@ -32,9 +32,9 @@ export function useHeroExit(ref) {
           },
           0
         )
-        .to("[data-hero-first]", { xPercent: -6, yPercent: -30, autoAlpha: 0.25 }, 0)
-        .to("[data-hero-last]", { xPercent: 6, yPercent: 30, autoAlpha: 0.25 }, 0)
-        .to("[data-hero-bottom], [data-hero-log], [data-hero-meta]", { y: -80, autoAlpha: 0 }, 0);
+        .to("[data-hero-first]", { xPercent: -6, yPercent: -30, opacity: 0.25 }, 0)
+        .to("[data-hero-last]", { xPercent: 6, yPercent: 30, opacity: 0.25 }, 0)
+        .to("[data-hero-bottom], [data-hero-log], [data-hero-meta]", { y: -80, opacity: 0 }, 0);
     },
     { scope: ref }
   );

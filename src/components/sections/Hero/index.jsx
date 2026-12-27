@@ -11,7 +11,7 @@ import Rotator from "./Rotator";
 
 export default function Hero() {
   return (
-    <HeroMotion id="home" className="relative">
+    <HeroMotion id="home" aria-labelledby="home-title" className="relative">
       <div
         data-hero-stage
         className="relative flex min-h-svh flex-col overflow-clip bg-background pb-8 pt-24 text-foreground sm:pt-0"

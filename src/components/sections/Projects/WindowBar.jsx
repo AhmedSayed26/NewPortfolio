@@ -25,7 +25,8 @@ export default function WindowBar({ title, url, index, total }) {
         <span className="size-2 rounded-full bg-brand" />
         <span className="truncate">{title}</span>
       </span>
-      <span className="work-window__url" aria-label={`Address: ${domain}${path}`}>
+      <span className="work-window__url">
+        <span className="sr-only">Address: </span>
         <Lock size={12} aria-hidden="true" className="shrink-0" />
         <span className="truncate">
           <span className="text-foreground">{domain}</span>

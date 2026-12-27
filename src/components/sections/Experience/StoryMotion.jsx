@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { DESKTOP_MOTION, fadeUp, MOBILE_MOTION } from "@/lib/motion";
+import { DESKTOP_MOTION, fadeUp, MOBILE_MOTION, revealOnFocus } from "@/lib/motion";
 import { pad } from "@/lib/format";
 
 /** The experience <section>: holds while its panels slide past sideways. */
@@ -83,7 +83,15 @@ function sidewaysMotion(root, panels) {
     });
   });
 
+  // Tab into a chapter that is off to the side: slide its panel into view
+  const offFocus = revealOnFocus(track, (el) => {
+    const { start, end } = tween.scrollTrigger;
+    const left = lefts[panels.findIndex((panel) => panel.contains(el))] ?? 0;
+    return start + (end - start) * (distance ? Math.min(left / distance, 1) : 0);
+  });
+
   return () => {
+    offFocus();
     root.style.height = "";
   };
 }

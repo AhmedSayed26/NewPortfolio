@@ -14,7 +14,7 @@ export default function FooterMotion({ children, ...rest }) {
       const items = wrapper.querySelectorAll("[data-footer-item]");
 
       if (prefersReducedMotion()) {
-        gsap.set(items, { autoAlpha: 1 });
+        gsap.set(items, { opacity: 1 });
         return;
       }
 

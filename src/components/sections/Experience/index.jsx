@@ -16,7 +16,7 @@ export default function Experience() {
   const total = pad(count);
 
   return (
-    <StoryMotion id="experience" data-tone="yellow" className="relative">
+    <StoryMotion id="experience" aria-labelledby="experience-title" data-tone="yellow" className="relative">
       <div className="relative md:sticky md:top-0 md:flex md:h-svh md:flex-col md:overflow-clip">
         <div
           data-story-track

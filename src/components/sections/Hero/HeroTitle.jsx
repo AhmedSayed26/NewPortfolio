@@ -9,6 +9,7 @@ export default function HeroTitle({ children }) {
   return (
     <SplitReveal
       as="h1"
+      id="home-title"
       type="chars"
       trigger="mount"
       play={isLoaded}

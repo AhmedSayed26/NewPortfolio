@@ -57,13 +57,13 @@ function Logo() {
   return (
     <ScrollTo
       to="#home"
-      aria-label={`${heroData.firstName} ${heroData.lastName}, back to top`}
       className="flex items-center gap-1.5 text-base font-bold tracking-tight"
     >
       <RollText hoverClassName="accent-word">
         {heroData.firstName} {heroData.lastName}
       </RollText>
       <span aria-hidden="true" className="text-brand-text">✦</span>
+      <span className="sr-only">, back to top</span>
     </ScrollTo>
   );
 }

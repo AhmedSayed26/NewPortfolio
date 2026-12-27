@@ -20,6 +20,7 @@ export default function Projects() {
     // Pulled up one screen so it slides over the pinned About (see About/AboutMotion).
     <ProjectsMotion
       id="projects"
+      aria-labelledby="projects-title"
       className="relative z-10 bg-background py-28 md:py-40 motion-safe:-mt-[100svh] motion-safe:rounded-t-[2rem] motion-safe:shadow-[0_-24px_80px_rgb(0_0_0/0.28)] md:motion-safe:rounded-t-[2.5rem]"
     >
       <div className="container">
@@ -49,6 +50,7 @@ function Header() {
         </p>
         <SplitReveal
           as="h2"
+          id="projects-title"
           type="words"
           className="mt-8 text-[clamp(3rem,7vw,7rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] [font-stretch:85%]"
         >

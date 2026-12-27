@@ -28,6 +28,8 @@ export default function Menu({ open, onClose, returnFocusRef }) {
       wasOpen.current = true;
       lockScroll();
       tl.timeScale(1).play();
+      // GSAP only shows the menu on its next tick, and hidden elements can't take focus
+      rootRef.current.style.visibility = "visible";
       rootRef.current.querySelector("a, button")?.focus({ preventScroll: true });
     } else if (wasOpen.current) {
       wasOpen.current = false;

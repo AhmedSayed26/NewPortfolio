@@ -11,25 +11,25 @@ export default function ToolList({ label, tools, description }) {
     <>
       <ul aria-label={label} className="stack-panel__tools">
         {tools.map((tool) => (
-          <li
-            key={tool.name}
-            data-tool
-            tabIndex={0}
-            data-cursor="link"
-            className="stack-tool"
-            onPointerEnter={() => setActive(tool)}
-            onPointerLeave={() => setActive(null)}
-            onFocus={() => setActive(tool)}
-            onBlur={() => setActive(null)}
-          >
-            <span className="stack-tool__icon">
-              {tool.icon ? (
-                <Image src={tool.icon} alt="" width={40} height={40} draggable={false} />
-              ) : (
-                <span className="stack-tool__initials">{tool.name.slice(0, 2)}</span>
-              )}
-            </span>
-            {tool.name}
+          <li key={tool.name} data-tool className="flex">
+            <button
+              type="button"
+              className="stack-tool"
+              onPointerEnter={() => setActive(tool)}
+              onPointerLeave={() => setActive(null)}
+              onClick={() => setActive(tool)} // a tap: some phones don't focus buttons
+              onFocus={() => setActive(tool)}
+              onBlur={() => setActive(null)}
+            >
+              <span className="stack-tool__icon">
+                {tool.icon ? (
+                  <Image src={tool.icon} alt="" width={40} height={40} draggable={false} />
+                ) : (
+                  <span aria-hidden="true" className="stack-tool__initials">{tool.name.slice(0, 2)}</span>
+                )}
+              </span>
+              {tool.name}
+            </button>
           </li>
         ))}
       </ul>

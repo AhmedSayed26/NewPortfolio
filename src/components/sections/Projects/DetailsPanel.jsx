@@ -68,21 +68,21 @@ function Actions({ project }) {
       {project.liveUrl && (
         <ExternalLink
           href={project.liveUrl}
-          aria-label={`${project.title} live site`}
           className="flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-brand-ink"
         >
           <RollText>Visit site</RollText>
+          <span className="sr-only">: {project.title}</span>
           <ArrowUpRight size={14} aria-hidden="true" />
         </ExternalLink>
       )}
       {project.githubUrl && (
         <ExternalLink
           href={project.githubUrl}
-          aria-label={`${project.title} source code`}
           className="flex h-9 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
         >
           <BsGithub size={14} aria-hidden="true" />
           <RollText>Code</RollText>
+          <span className="sr-only">: {project.title}</span>
         </ExternalLink>
       )}
     </div>

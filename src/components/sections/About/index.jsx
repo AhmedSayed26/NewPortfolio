@@ -15,6 +15,7 @@ export default function About() {
   return (
     <AboutMotion
       id="about"
+      aria-labelledby="about-title"
       className="relative max-md:motion-safe:after:block max-md:motion-safe:after:h-svh max-md:motion-safe:after:content-[''] md:motion-safe:h-[360svh]"
     >
       <div
@@ -48,6 +49,7 @@ function Phrase() {
       <p className="section-label">(01) About</p>
       <SplitReveal
         as="h2"
+        id="about-title"
         type="chars"
         stagger={0.02}
         className="text-[clamp(3.25rem,10vw,10rem)] font-black uppercase leading-[0.86] tracking-[-0.035em] [font-stretch:80%] [&_.accent-word]:normal-case [&_.accent-word]:tracking-normal"

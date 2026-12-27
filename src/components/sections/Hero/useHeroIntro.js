@@ -38,7 +38,7 @@ export function useHeroIntro(ref, isLoaded) {
         return;
       }
 
-      fadeUp(items, { y: 30, duration: 1.2, stagger: 0.08, delay: 0.7 });
+      fadeUp(items, { prop: "autoAlpha", y: 30, duration: 1.2, stagger: 0.08, delay: 0.7 });
 
       // each letter fills over its own slice of the progress, left to right
       const fillLetters = (p) => {

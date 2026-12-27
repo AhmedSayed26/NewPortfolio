@@ -17,13 +17,12 @@ export default function BrowserWindow({ project, index, total }) {
             href={url}
             data-cursor="view"
             data-cursor-label={project.liveUrl ? "Visit" : "Code"}
-            aria-label={`Open ${project.title}`}
             className="group/screen relative block"
           >
-            <Screen project={project} />
+            <Screen project={project} alt={`Open ${project.title}`} />
           </ExternalLink>
         ) : (
-          <Screen project={project} />
+          <Screen project={project} alt={`${project.title} screenshot`} />
         )}
         <DetailsPanel project={project} index={index} />
       </div>
@@ -31,12 +30,12 @@ export default function BrowserWindow({ project, index, total }) {
   );
 }
 
-function Screen({ project }) {
+function Screen({ project, alt }) {
   return (
     <div className="work-window__screen">
       <Image
         src={project.image}
-        alt={`${project.title} screenshot`}
+        alt={alt}
         fill
         sizes="(max-width: 768px) 92vw, (max-width: 1440px) 62vw, 864px"
         className="object-cover object-top transition-transform duration-1000 ease-out group-hover/screen:scale-[1.03]"

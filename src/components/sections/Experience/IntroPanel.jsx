@@ -11,7 +11,7 @@ export default function IntroPanel({ total }) {
         <span>(03) {experienceMeta.eyebrow}</span>
         <span>{total} chapters</span>
       </div>
-      <h2 className="text-[clamp(3.25rem,min(9vw,15svh),10rem)] font-black uppercase leading-[0.86] tracking-[-0.035em] [font-stretch:80%]">
+      <h2 id="experience-title" className="text-[clamp(3.25rem,min(9vw,15svh),10rem)] font-black uppercase leading-[0.86] tracking-[-0.035em] [font-stretch:80%]">
         The story
         <br />
         so <em className="accent-word normal-case tracking-normal">far</em>

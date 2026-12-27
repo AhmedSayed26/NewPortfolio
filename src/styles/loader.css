@@ -91,3 +91,10 @@
   transform: scaleX(0);
   transform-origin: left center;
 }
+
+/* Without JavaScript nothing would ever lift the curtain. */
+@media (scripting: none) {
+  .loader {
+    display: none;
+  }
+}

@@ -24,7 +24,7 @@ export default function AboutMotion({ children, ...rest }) {
 
       if (prefersReducedMotion()) {
         gsap.set(els.circle, { clipPath: "none" });
-        gsap.set(els.items, { autoAlpha: 1 });
+        gsap.set(els.items, { opacity: 1 });
         return;
       }
 
@@ -81,8 +81,8 @@ function desktopMotion({ root, stage, dim, phrase, circle, items, rules, spin })
       { clipPath: "circle(75% at 50% 50%)", duration: 1, ease: "power2.in" },
       0.08
     )
-    .to(phrase, { scale: 0.88, autoAlpha: 0, duration: 0.6, ease: "power1.in" }, 0.25)
-    .fromTo(items, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.04, ease: "power2.out" }, 0.95)
+    .to(phrase, { scale: 0.88, opacity: 0, duration: 0.6, ease: "power1.in" }, 0.25)
+    .fromTo(items, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.04, ease: "power2.out" }, 0.95)
     .fromTo(rules, { scaleX: 0 }, { scaleX: 1, duration: 0.4, stagger: 0.03, ease: "power2.inOut" }, 1)
     .call(spin, [], 1.05)
     .to({}, { duration: 0.35 }); // hold the open section before Projects arrives

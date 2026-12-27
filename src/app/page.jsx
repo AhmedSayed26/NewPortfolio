@@ -19,7 +19,7 @@ export default function Home() {
         Skip to content
       </a>
       <Navbar />
-      <main id="main" className="relative z-10 w-full bg-background rounded-b-3xl shadow-[0_24px_80px_rgba(0,0,0,0.12)]">
+      <main id="main" tabIndex={-1} className="relative z-10 w-full bg-background rounded-b-3xl focus:outline-none shadow-[0_24px_80px_rgba(0,0,0,0.12)]">
         <Hero />
         <About />
         <Projects />

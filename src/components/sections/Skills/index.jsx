@@ -14,9 +14,10 @@ const total = skillsCategories.reduce((sum, c) => sum + c.tags.length, 0);
  */
 export default function Skills() {
   return (
-    <SkillsMotion id="skills" data-tone="graphite" className="relative pt-28 md:pt-40">
+    <SkillsMotion id="skills" aria-labelledby="skills-title" data-tone="graphite" className="relative pt-28 md:pt-40">
       <div className="container">
         <SectionHeading
+          id="skills-title"
           index="04"
           label="Stack"
           aside={`${total} tools`}

@@ -4,10 +4,13 @@
 /* Text/blocks wait hidden until JS splits or sets them up (no flash). */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-split],
-  [data-reveal] > *,
-  [data-intro],
-  [data-footer-item] {
+  [data-intro] {
     visibility: hidden;
+  }
+  /* revealed on scroll: still there for screen readers and Tab */
+  [data-reveal] > *,
+  [data-footer-item] {
+    opacity: 0;
   }
 }
 

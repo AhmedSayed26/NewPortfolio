@@ -61,6 +61,9 @@ export default function SplitReveal({
         wordsClass: "split-word",
         charsClass: "split-char",
         autoSplit: true,
+        // lines keep whole words, so the text itself stays readable; words and
+        // chars are hidden from screen readers behind an aria-label
+        aria: unit === "lines" ? "none" : "auto",
         onSplit(self) {
           gsap.set(el, { autoAlpha: 1 });
           const targets = self[unit];

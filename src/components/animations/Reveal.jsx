@@ -29,7 +29,7 @@ export default function Reveal({
       const items = Array.from(el.children);
 
       if (prefersReducedMotion()) {
-        gsap.set(items, { autoAlpha: 1 });
+        gsap.set(items, { opacity: 1 });
         return;
       }
 
