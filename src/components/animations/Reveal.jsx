@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { EASE_OUT, gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { fadeUp } from "@/lib/motion";
 
 /**
  * Fades and lifts its direct children in, one after another, when it scrolls
@@ -32,19 +33,13 @@ export default function Reveal({
         return;
       }
 
-      gsap.fromTo(
-        items,
-        { autoAlpha: 0, y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration,
-          delay,
-          stagger,
-          ease: EASE_OUT,
-          scrollTrigger: { trigger: el, start, once: true },
-        }
-      );
+      fadeUp(items, {
+        y,
+        duration,
+        delay,
+        stagger,
+        scrollTrigger: { trigger: el, start, once: true },
+      });
     },
     { scope: ref }
   );

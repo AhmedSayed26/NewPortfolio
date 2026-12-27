@@ -1,4 +1,4 @@
-/* (04) Stack — components/sections/Skills.jsx
+/* (04) Stack — components/sections/Skills
    One full-screen colour panel per category. On desktop the panels stack:
    each holds while the next slides up over it (GSAP pin), and the covered one
    shrinks back and darkens (--dark). */

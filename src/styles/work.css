@@ -1,6 +1,6 @@
-/* (02) Work — components/sections/Projects.jsx
+/* (02) Work — components/sections/Projects
    Browser windows. Default: a plain list (phones). STACK_QUERY: sticky,
-   cascading windows; Projects.jsx scales/dims each one (--dim) as the next covers it. */
+   cascading windows; ProjectsMotion scales/dims each one (--dim) as the next covers it. */
 
 .work-stack {
   display: flex;

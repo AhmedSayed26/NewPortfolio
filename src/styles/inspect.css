@@ -51,7 +51,7 @@
   opacity: 0.7;
 }
 
-/* Hero first name: each letter's width follows the cursor (Hero.jsx sets --w) */
+/* Hero first name: each letter's width follows the cursor (useNameWidth sets --w) */
 .hero-first .split-char {
   font-stretch: calc(var(--w, 80) * 1%);
 }

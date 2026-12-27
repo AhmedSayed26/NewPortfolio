@@ -12,7 +12,7 @@
 }
 
 /* Hero "Live Build": the name rises as an outline and each letter fills
-   as Hero.jsx moves its --f from 0 to 1 (filled when JS or motion is off). */
+   as useHeroIntro moves its --f from 0 to 1 (filled when JS or motion is off). */
 .hero-first { --ink: var(--fg); }
 .hero-last { --ink: var(--brand-text); }
 .hero-build .split-char {
@@ -26,7 +26,7 @@
   overflow: visible !important; /* SplitText sets overflow: clip inline */
 }
 
-/* About: the cobalt circle starts hidden, at zero size (About.jsx scrubs it open) */
+/* About: the cobalt circle starts hidden, at zero size (AboutMotion scrubs it open) */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-about-circle] { clip-path: circle(0% at 50% 8%); }
 }
@@ -90,7 +90,7 @@
   }
 }
 
-/* Header "Now" label: the new section name rises in (components/layout/Navbar.jsx) */
+/* Header "Now" label: the new section name rises in (components/layout/Navbar) */
 .now-label {
   display: inline-flex;
   overflow: hidden;

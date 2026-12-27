@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
-import { FINE_POINTER, REDUCED_MOTION, useMediaQuery } from "@/hooks/useMediaQuery";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { FINE_POINTER, REDUCED_MOTION } from "@/lib/motion/media";
 
 // Pulls its child toward the pointer while hovered, springs back on leave.
 // strength: share of the pointer's offset from centre the element follows.

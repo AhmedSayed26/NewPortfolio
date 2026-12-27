@@ -1,24 +1,19 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getServerTheme, getTheme, setTheme, subscribeTheme } from "@/lib/theme";
+import { useTheme } from "@/hooks/useTheme";
+import { prefersReducedMotion } from "@/lib/gsap";
+import { setTheme } from "@/lib/theme";
 import { syncTone } from "@/lib/tone";
-
-export function useTheme() {
-  return useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
-}
 
 export default function ThemeToggle({ className }) {
   const theme = useTheme();
   const next = theme === "dark" ? "light" : "dark";
 
   const toggle = (event) => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!document.startViewTransition || reduceMotion) {
+    if (!document.startViewTransition || prefersReducedMotion()) {
       setTheme(next);
       syncTone();
       return;

@@ -136,7 +136,7 @@ body {
   padding: 0;
 }
 
-/* Marquee band with outlined text (components/sections/Contact.jsx) */
+/* Marquee band with outlined text (components/sections/Contact) */
 .marquee-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--fg);

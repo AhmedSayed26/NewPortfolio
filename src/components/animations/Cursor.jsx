@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { FINE_POINTER, REDUCED_MOTION, useMediaQuery } from "@/hooks/useMediaQuery";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { FINE_POINTER, REDUCED_MOTION } from "@/lib/motion/media";
 
 // Dot + trailing ring. Reacts to the nearest [data-cursor] ancestor:
 //   data-cursor="link"            ring grows

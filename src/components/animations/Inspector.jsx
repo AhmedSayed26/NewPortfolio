@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { FINE_POINTER, REDUCED_MOTION, useMediaQuery } from "@/hooks/useMediaQuery";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { FINE_POINTER, REDUCED_MOTION } from "@/lib/motion/media";
 
 /**
  * "Inspect mode": hovering any element with data-inspect="h1.hero-name" draws a

@@ -1,16 +1,11 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState } from "react";
+import { useCallback, useState } from "react";
 import Loader from "@/components/ui/Loader";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import Cursor from "@/components/animations/Cursor";
 import Inspector from "@/components/animations/Inspector";
-
-const LoadingContext = createContext({ isLoaded: false });
-
-export function useLoading() {
-  return useContext(LoadingContext);
-}
+import { LoadingContext } from "@/hooks/useLoading";
 
 export default function AppShell({ children }) {
   const [isLoaded, setIsLoaded] = useState(false);
