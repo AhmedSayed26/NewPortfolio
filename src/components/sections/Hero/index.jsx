@@ -17,13 +17,15 @@ export default function Hero() {
         className="relative flex min-h-svh flex-col overflow-clip bg-background pb-8 pt-24 text-foreground sm:pt-0"
       >
         <div className="container flex flex-1 flex-col">
-          <div data-intro data-hero-meta className="section-label flex justify-between gap-4">
+          {/* Top line: section label, role and location */}
+          <div data-intro data-hero-metaclassName="section-label flex justify-between gap-4">
             <span>(00) — Portfolio</span>
             <span className="hidden sm:inline">
               {heroData.role} — {heroData.location}
             </span>
           </div>
 
+          {/* Name, with the build log over its top-right corner on large screens */}
           <div className="relative my-auto py-8">
             <div data-hero-name className="relative z-10 origin-center will-change-transform">
               <HeroTitle>
@@ -42,6 +44,7 @@ export default function Hero() {
             <BuildLog />
           </div>
 
+          {/* Bottom row: intro, CTA, social links and scroll cue (stacked below md) */}
           <div
             data-hero-bottom
             className="relative z-20 grid gap-8 md:grid-cols-[1.3fr_auto_1fr] md:items-end md:gap-12"
