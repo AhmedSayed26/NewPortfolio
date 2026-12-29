@@ -44,7 +44,7 @@ export default function Hero() {
 
           <div
             data-hero-bottom
-            className="grid gap-8 md:grid-cols-[1.3fr_auto_1fr] md:items-end md:gap-12"
+            className="relative z-20 grid gap-8 md:grid-cols-[1.3fr_auto_1fr] md:items-end md:gap-12"
           >
             <div data-intro className="max-w-md">
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
